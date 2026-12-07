@@ -43,6 +43,8 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           file: Dockerfile.template
+          provenance: false
+          sbom: false
           tags: "registry.cn-hangzhou.aliyuncs.com/davyin/redis:${{ matrix.version }}"
           build-args: |
             UPSTREAM_VERSION=${{ matrix.version }}
