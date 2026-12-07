@@ -1,12 +1,10 @@
 name: redis
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
-    inputs:
-      versions:
-        description: 'Upstream redis tags as a JSON array, e.g. ["8.12-alpine","8.10-alpine"]'
-        required: false
-        default: '["8.12-alpine"]'
 
 permissions:
   contents: read
@@ -22,7 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ${{ fromJSON(inputs.versions) }}
+        version:
+          - 8.12-alpine
 
     steps:
       - name: Checkout
