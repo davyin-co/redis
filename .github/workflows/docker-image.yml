@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       versions:
-        description: "Upstream redis tags, comma separated (no spaces), e.g. 8.12-alpine,8.10-alpine"
+        description: 'Upstream redis tags as a JSON array, e.g. ["8.12-alpine","8.10-alpine"]'
         required: false
-        default: "8.12-alpine"
+        default: '["8.12-alpine"]'
 
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ${{ fromJSON(format('["{0}"]', replace(inputs.versions, ',', '","'))) }}
+        version: ${{ fromJSON(inputs.versions) }}
 
     steps:
       - name: Checkout

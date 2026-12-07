@@ -1,6 +1,6 @@
 ```
   redis:
-    image: m.daocloud.io/docker.io/library/redis:8.12-alpine
+    image: registry.cn-hangzhou.aliyuncs.com/davyin/redis:8.12-alpine
     container_name: redis
     restart: unless-stopped
     command:
